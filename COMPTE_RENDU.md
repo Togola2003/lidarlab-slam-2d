@@ -2,10 +2,10 @@
 
 # Compte rendu final · Cartographie et localisation avec un lidar LD06
 
-Module « Cartographie et localisation appliquée à la robotique mobile » · EIGSI · prof. Jonathan Quillès<br>
+Module « Cartographie et localisation appliquée à la robotique mobile » · EIGSI<br>
 TP des 02, 03 et 04/11/2026
 
-**Dépôt :** https://github.com/Togola2003/INIT-LIDAR-MAPPING · **Version validée en salle :** tag [`jour3`](https://github.com/Togola2003/INIT-LIDAR-MAPPING/tree/jour3)
+**Dépôt :** https://github.com/Togola2003/lidarlab-slam-2d · **Version validée en salle :** tag [`jour3`](https://github.com/Togola2003/INIT-LIDAR-MAPPING/tree/jour3)
 
 <img src="docs/images/jour3/slam_progression.gif" width="700" alt="La carte grandit scan après scan pendant l'essai du 04/11">
 

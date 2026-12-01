@@ -9,7 +9,8 @@ la carte complète construite **scan après scan**, et le robot qui s'y retrouve
 
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white)
 ![ESP32](https://img.shields.io/badge/ESP32-Arduino-00979D?style=flat-square&logo=arduino&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-134%20réussis-34C759?style=flat-square)
+[![Tests](https://github.com/Togola2003/lidarlab-slam-2d/actions/workflows/tests.yml/badge.svg)](https://github.com/Togola2003/lidarlab-slam-2d/actions/workflows/tests.yml)
+![Licence](https://img.shields.io/badge/licence-MIT-8E8E93?style=flat-square)
 ![SLAM](https://img.shields.io/badge/SLAM-validé%20en%20salle-0071E3?style=flat-square)
 ![Version](https://img.shields.io/badge/version%20validée-jour3-8E8E93?style=flat-square)
 
@@ -21,13 +22,19 @@ la carte complète construite **scan après scan**, et le robot qui s'y retrouve
 
 </div>
 
+> **In English.** Individual student project (EIGSI, November 2026): 2D SLAM for a Mecanum robot (ESP32 + LD06 lidar).
+> The ESP32 firmware streams lidar points over Wi-Fi; all computation runs in Python on the PC.
+> Result: a full map of a ~107 m² room built from 93 real scans, each scan localized in 15 to 35 ms.
+> Ten scan-matching methods were compared over 6,240 trials (99 % success with a coarse-to-fine search, then Gauss-Newton);
+> a KD-tree brought ICP from 13.7 s down to 0.17 s. Python app in 6 steps (CustomTkinter), 134 pytest tests run on Linux and Windows.
+
 ---
 
 ## En bref
 
 | | |
 |---|---|
-| 🎯 **Le but** | Module « Cartographie et localisation appliquée à la robotique mobile » (EIGSI, prof. J. Quillès) : cartographier la salle avec le lidar, puis y localiser le robot |
+| 🎯 **Le but** | Module « Cartographie et localisation appliquée à la robotique mobile » (EIGSI, projet individuel, 02 au 04/11/2026) : cartographier la salle avec le lidar, puis y localiser le robot |
 | 🗺️ **Le résultat** | Carte complète de la salle par **SLAM pas à pas** : 93 scans, chaque scan localisé en 15 à 35 ms et posé sur les précédents |
 | 🧠 **Le calcul** | Tout en **Python**, sur le PC. Le robot se contente d'envoyer ses points en Wi-Fi |
 | ✅ **La rigueur** | 134 tests, simulation à vérité connue avant chaque essai réel, un commit par étape, un tag par journée |
@@ -125,12 +132,23 @@ Tout le détail, avec les commits : [JOURNAL.md](JOURNAL.md).
 
 ## Démarrer
 
+**Windows (PowerShell)**
+
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-pip install -e .
-pip install pytest
+pip install -e . pytest
 python -m pytest          # 134 tests
+```
+
+**Linux / macOS**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e . pytest
+python -m pytest          # 134 tests
+python -m lidar.app       # lance LidarLab (sous Windows : LidarLab.bat)
 ```
 
 Puis double-clic sur **`LidarLab.bat`**. Le bouton **Démo** permet d'essayer sans robot. Pour revoir la session réelle,
