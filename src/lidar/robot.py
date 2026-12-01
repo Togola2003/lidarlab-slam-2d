@@ -140,15 +140,15 @@ class WifiSource(threading.Thread):
         super().__init__(daemon=True)
         self.out, self.host = out, host
         self.client = RobotClient(host)
-        self._stop = threading.Event()
+        self._stop_event = threading.Event()
 
     def stop(self) -> None:
-        self._stop.set()
+        self._stop_event.set()
 
     def run(self) -> None:
         self.out.put(Event("status", f"Wi-Fi : connexion à {self.host}…"))
         failures, last = 0, None
-        while not self._stop.is_set():
+        while not self._stop_event.is_set():
             t0 = time.monotonic()
             try:
                 buf = self.client._get("/scan")
@@ -170,5 +170,5 @@ class WifiSource(threading.Thread):
                     self.out.put(Event("error", f"Robot {self.host} injoignable depuis 3 s. Connecte le PC au Wi-Fi "
                                                 "« RobotESP32 » (mot de passe 12345678)."))
                     break
-            self._stop.wait(max(0.0, POLL_S - (time.monotonic() - t0)))
+            self._stop_event.wait(max(0.0, POLL_S - (time.monotonic() - t0)))
         self.out.put(Event("status", "Wi-Fi déconnecté"))

@@ -118,10 +118,10 @@ class SerialSource(threading.Thread):
     def __init__(self, port: str, baud: int, out: queue.Queue) -> None:
         super().__init__(daemon=True)
         self.port, self.baud, self.out = port, baud, out
-        self._stop = threading.Event()
+        self._stop_event = threading.Event()
 
     def stop(self) -> None:
-        self._stop.set()
+        self._stop_event.set()
 
     def run(self) -> None:
         import serial
@@ -131,7 +131,7 @@ class SerialSource(threading.Thread):
             with serial.Serial(self.port, self.baud, timeout=0.5) as ser:
                 ser.reset_input_buffer()
                 self.out.put(Event("status", f"Connecté à {self.port} ({self.baud} bauds)"))
-                while not self._stop.is_set():
+                while not self._stop_event.is_set():
                     raw = ser.readline()
                     if raw:
                         for ev in parser.feed(raw.decode("utf-8", errors="replace")):
@@ -147,10 +147,10 @@ class DemoSource(threading.Thread):
     def __init__(self, out: queue.Queue) -> None:
         super().__init__(daemon=True)
         self.out = out
-        self._stop = threading.Event()
+        self._stop_event = threading.Event()
 
     def stop(self) -> None:
-        self._stop.set()
+        self._stop_event.set()
 
     def run(self) -> None:
         from ..simulate import simulate_scan
@@ -158,7 +158,7 @@ class DemoSource(threading.Thread):
         parser = LineParser()
         self.out.put(Event("status", "Démo : pièce simulée 4 m × 3 m"))
         k = 0
-        while not self._stop.is_set():
+        while not self._stop_event.is_set():
             # le robot « tourne » lentement sur place pour que l'image bouge
             scan = simulate_scan(Pose(1.6, 1.2, 15 * math.sin(k / 10)), seed=k)
             for n, (a, r, i) in enumerate(zip(scan.angles_deg, scan.ranges_m, scan.intensities)):
@@ -182,10 +182,10 @@ class MapDemoSource(threading.Thread):
         self.out, self.walls, self.waypoints = out, list(walls), list(waypoints)
         self.speed, self.period = speed_m_s, 1.0 / rate_hz
         self.truth: Pose | None = None
-        self._stop = threading.Event()
+        self._stop_event = threading.Event()
 
     def stop(self) -> None:
-        self._stop.set()
+        self._stop_event.set()
 
     def _route(self):
         """Poses successives le long des points de passage (aller-retour), orientées dans le sens de la marche."""
@@ -205,7 +205,7 @@ class MapDemoSource(threading.Thread):
         parser = LineParser()
         self.out.put(Event("status", "Démo sur la carte : robot simulé dans la salle validée"))
         for k, pose in enumerate(self._route()):
-            if self._stop.is_set():
+            if self._stop_event.is_set():
                 break
             scan = simulate_scan(pose, walls=self.walls, noise_m=0.01, seed=k)
             self.truth = pose
