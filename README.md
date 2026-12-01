@@ -18,7 +18,7 @@ la carte complète construite **scan après scan**, et le robot qui s'y retrouve
 
 <sub>Essai réel du 04/11/2026 : 93 scans, la salle entière (≈ 12 × 9 m), puis la grid map et les murs.</sub>
 
-**[Compte rendu final](COMPTE_RENDU.md)** · [Conclusion personnelle](TP/CONCLUSION.md) · [Journal de bord](JOURNAL.md) · [Le SLAM expliqué](docs/SLAM.md) · [Mode d'emploi](docs/OUTILS.md) · [Robot et firmware](firmware/README.md)
+**[Compte rendu final](COMPTE_RENDU.md)** · [Fiche sur mon portfolio](https://togola-portfolio.vercel.app/fr/projects/lidarlab-slam-2d) · [Conclusion personnelle](TP/CONCLUSION.md) · [Journal de bord](JOURNAL.md) · [Le SLAM expliqué](docs/SLAM.md) · [Mode d'emploi](docs/OUTILS.md) · [Robot et firmware](firmware/README.md)
 
 </div>
 
